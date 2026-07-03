@@ -28,7 +28,10 @@ graph TD
     G --> L
     K --> M[Final Output: KL Grade 0-4 with Confidence, Uncertainty Flag, JSN Findings, Spatial Heatmap]
     L --> M
-    style J fill:#f96,stroke:#333,stroke-width:2px
+
+    classDef default fill:#fcfcfc,stroke:#555555,stroke-width:1px,color:#111111;
+    classDef highlight fill:#f0f7ff,stroke:#0066cc,stroke-width:1.5px,color:#002266;
+    class J highlight;
 ```
 
 *The DRP block (Stage 5, highlighted) is CoRD-Net's novel contribution — see Section 3 for its internal steps.*
@@ -47,6 +50,8 @@ graph TD
     S --> O2[Medial Compartment Crop]
     S --> O3[Lateral Compartment Crop]
     S --> O4[4x Osteophyte Corner ROI Patches]
+
+    classDef default fill:#fcfcfc,stroke:#555555,stroke-width:1px,color:#111111;
 ```
 
 **Stage 2 — Dual-Intensity Stem**
@@ -58,6 +63,8 @@ graph TD
     BS --> FUS[Fusion: Stack into 2-Channel Input]
     BE --> FUS
     FUS --> STEM[7x7 Stem Convolution feeding Stage 3 Backbone]
+
+    classDef default fill:#fcfcfc,stroke:#555555,stroke-width:1px,color:#111111;
 ```
 
 **Stage 5 — DRP Block (Novel Core)**
@@ -69,10 +76,10 @@ graph TD
     N2 --> N3[Step 3: RTC - Relational Token Comparison, medial vs lateral and femur vs tibia tokens, produces relation vector R]
     N3 --> N4[Step 4: Coupled DRP - combined similarity score alpha routes tokens into final pooled representation z]
     N4 --> OUT1[Pooled Representation z, feeds Stage 6 Output Heads]
-    style N1 fill:#f96,stroke:#333,stroke-width:2px
-    style N2 fill:#f96,stroke:#333,stroke-width:2px
-    style N3 fill:#f96,stroke:#333,stroke-width:2px
-    style N4 fill:#f96,stroke:#333,stroke-width:2px
+
+    classDef default fill:#fcfcfc,stroke:#555555,stroke-width:1px,color:#111111;
+    classDef highlight fill:#f0f7ff,stroke:#0066cc,stroke-width:1.5px,color:#002266;
+    class N1,N2,N3,N4 highlight;
 ```
 
 **Stage 6 — Multi-Output Heads**
@@ -86,6 +93,8 @@ graph TD
     Z --> H5[H5: Lateral JSN Auxiliary Output]
     Z --> H6[H6: Osteophyte ROI Output x4]
     Z --> H7[H7: Uncertainty Score]
+
+    classDef default fill:#fcfcfc,stroke:#555555,stroke-width:1px,color:#111111;
 ```
 
 ---
